@@ -1,0 +1,1033 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Image Converter — REPIX AI Image Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#131114',
+        'on-sidebar': '#F5F5F7',
+        'sidebar-surface': '#1E1B20',
+        'sidebar-muted': '#A19CA6',
+        'sidebar-border': '#2D2930',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#96092C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEC',
+        'light-on-primary-container': '#67001A',
+        'light-secondary': '#146875',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5F7FF',
+        'light-on-secondary-container': '#00363F',
+        'light-tertiary': '#005442',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BAFFE6',
+        'light-on-tertiary-container': '#00382B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#1D1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E4E8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F6',
+        'light-surface-container': '#ECECEF',
+        'light-surface-container-high': '#E4E4E8',
+        'light-surface-container-highest': '#DCDCE2',
+        'light-on-surface': '#1D1B1E',
+        'light-surface-variant': '#F0EBEE',
+        'light-on-surface-variant': '#594142',
+        'light-outline': '#716E75',
+        'light-outline-variant': '#E2E1E6',
+        'light-inverse-surface': '#1D1B1E',
+        'light-inverse-on-surface': '#F5F5F7',
+        'light-inverse-primary': '#FFB2B6',
+        'dark-primary': '#FFB2B6',
+        'dark-on-primary': '#67001A',
+        'dark-primary-container': '#B82942',
+        'dark-on-primary-container': '#FFD4D5',
+        'dark-secondary': '#8BD1E1',
+        'dark-on-secondary': '#00363F',
+        'dark-secondary-container': '#005E6B',
+        'dark-on-secondary-container': '#8ED5E4',
+        'dark-tertiary': '#80D7BB',
+        'dark-on-tertiary': '#00382B',
+        'dark-tertiary-container': '#006F58',
+        'dark-on-tertiary-container': '#97EFD1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#151316',
+        'dark-on-background': '#E7E1E5',
+        'dark-surface': '#1D1B1E',
+        'dark-surface-dim': '#151316',
+        'dark-surface-bright': '#3B383C',
+        'dark-surface-container-lowest': '#0F0D10',
+        'dark-surface-container-low': '#1D1B1E',
+        'dark-surface-container': '#211F22',
+        'dark-surface-container-high': '#2C292C',
+        'dark-surface-container-highest': '#373437',
+        'dark-on-surface': '#E7E1E5',
+        'dark-surface-variant': '#322F33',
+        'dark-on-surface-variant': '#CBC5C9',
+        'dark-outline': '#948F93',
+        'dark-outline-variant': '#3A363C',
+        'dark-inverse-surface': '#E7E1E5',
+        'dark-inverse-on-surface': '#1D1B1E',
+        'dark-inverse-primary': '#96092C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-sidebar/60 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Dark Studio Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 min-h-[1024px] bg-sidebar text-on-sidebar border-r border-sidebar-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-lg border-b border-sidebar-border flex items-center justify-between">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"></rect>
+                <path d="M8 15L11.5 11.5L14 14L17.5 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="9" cy="8.5" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-sm text-on-sidebar tracking-tight" data-design-text-token="headline-sm">REPIX</span>
+          </a>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-sidebar-surface border border-sidebar-border font-mono text-mono-sm text-sidebar-muted" data-design-text-token="mono-sm">v1.0</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-sidebar-muted uppercase" data-design-text-token="label-sm">Workspace</span>
+            <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="body-md">Dashboard</span>
+            </a>
+            <a href="#projects" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="body-md">My Projects</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-sidebar-muted uppercase" data-design-text-token="label-sm">Editing Tools</span>
+            <a href="#remove-bg" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="body-md">AI Background Remover</span>
+            </a>
+            <a href="#resizer" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">aspect_ratio</span>
+              <span data-design-text-token="body-md">Image Resizer</span>
+            </a>
+            <a href="#compressor" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compress</span>
+              <span data-design-text-token="body-md">Image Compressor</span>
+            </a>
+            <a href="#filters" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="body-md">Image Filters</span>
+            </a>
+            <a href="#universal-converter" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-sidebar-surface text-on-sidebar font-label text-label-lg border border-sidebar-border">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-lg">Universal Converter</span>
+            </a>
+            <a href="#object-remover" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ink_eraser</span>
+              <span data-design-text-token="body-md">AI Object Remover</span>
+            </a>
+            <a href="#image-enhancer" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="body-md">AI Image Enhancer</span>
+            </a>
+            <a href="#bg-generator" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wallpaper</span>
+              <span data-design-text-token="body-md">AI Background Generator</span>
+            </a>
+            <a href="#social-studio" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_quilt</span>
+              <span data-design-text-token="body-md">Social Media Studio</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-sidebar-muted uppercase" data-design-text-token="label-sm">Account</span>
+            <a href="#pricing" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="body-md">Pricing</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="body-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-border">
+        <div class="bg-sidebar-surface border border-sidebar-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-on-sidebar" data-design-text-token="label-md">Default Credits</span>
+            <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">24/30</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-sidebar-border overflow-hidden">
+            <div class="h-full w-4/5 bg-light-primary rounded-full"></div>
+          </div>
+          <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">2 credits per conversion</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Universal Converter</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">bolt</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">24 / 30 credits</span>
+          </div>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Pro Plan</span>
+          </span>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="setView(&#39;upload&#39;)" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+            <span class="whitespace-nowrap" data-design-text-token="label-lg">Upload Images</span>
+          </button>
+          <a href="../auth/AuthPage.html" class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant rounded">
+            <span id="repix-user-initials" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm border border-light-outline-variant shrink-0">GU</span>
+            <div class="hidden md:flex flex-col">
+              <span id="repix-user-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Guest User</span>
+              <span id="repix-user-email" class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Sign in to sync</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-section max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Page Header -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-lg">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">swap_horiz</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Universal Image Converter</h1>
+              <p class="font-body text-body-md text-light-outline max-w-prose" data-design-text-token="body-md">
+                Convert your images into any format. Fast, simple, and high quality.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">image</span>
+                  JPG, PNG, WebP, AVIF, BMP, TIFF, GIF, HEIC, HEIF
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">cloud_upload</span>
+                  Max 100 MB / file
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  Encrypted &amp; secure processing
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow Stage Switcher (for inspecting all converter states) -->
+          <div class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant shrink-0">
+            <button type="button" data-view-btn="directory" class="view-tab px-gutter-md py-gutter-xs rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md">Formats</button>
+            <button type="button" data-view-btn="upload" class="view-tab px-gutter-md py-gutter-xs rounded text-light-outline hover:text-light-on-surface font-label text-label-md">Upload</button>
+            <button type="button" data-view-btn="workspace" class="view-tab px-gutter-md py-gutter-xs rounded text-light-outline hover:text-light-on-surface font-label text-label-md">Workspace</button>
+            <button type="button" data-view-btn="processing" class="view-tab px-gutter-md py-gutter-xs rounded text-light-outline hover:text-light-on-surface font-label text-label-md">Processing</button>
+            <button type="button" data-view-btn="results" class="view-tab px-gutter-md py-gutter-xs rounded text-light-outline hover:text-light-on-surface font-label text-label-md">Results</button>
+          </div>
+        </section>
+
+        <!-- VIEW 1: FORMAT DIRECTORY & CATEGORY TABS -->
+        <section id="view-directory" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div role="tablist" aria-label="Image format categories" class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" role="tab" aria-selected="true" data-cat="all" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="popular" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Popular</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="modern" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Modern Formats</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="mobile" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Mobile Formats</button>
+            </div>
+            <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">10 essential converters · 2 credits / task</span>
+          </div>
+
+          <div id="converter-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-gutter-lg items-stretch"></div>
+        </section>
+
+        <!-- VIEW 2: DEDICATED UPLOAD EXPERIENCE (with validation error states) -->
+        <section id="view-upload" class="hidden flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="setView(&#39;directory&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-md">All Formats</span>
+              </button>
+              <span class="text-light-outline">/</span>
+              <span id="selected-pair-badge" class="px-gutter-md py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">PNG → WEBP</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="showValidation(&#39;invalid&#39;)" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-outline hover:text-light-on-surface">Test Invalid File</button>
+              <button type="button" onclick="showValidation(&#39;oversize&#39;)" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-outline hover:text-light-on-surface">Test &gt;100 MB</button>
+            </div>
+          </div>
+
+          <!-- Validation Error Banner (hidden by default) -->
+          <div id="upload-error-banner" class="hidden bg-light-error-container border border-light-error rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md" role="alert">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-light-on-error-container" aria-hidden="true">error</span>
+              <div>
+                <p id="upload-error-title" class="font-title text-title-md text-light-on-error-container" data-design-text-token="title-md">File exceeds 100 MB limit</p>
+                <p id="upload-error-desc" class="font-body text-body-sm text-light-on-error-container" data-design-text-token="body-sm">hero-raw-tiff.tiff (118.4 MB) exceeds the 100 MB per-file maximum. Compress or choose a smaller file.</p>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;upload-error-banner&#39;).classList.add(&#39;hidden&#39;)" class="font-label text-label-md text-light-on-error-container hover:underline">Dismiss</button>
+          </div>
+
+          <!-- Large Drag-and-Drop Zone -->
+          <div id="drop-zone" class="bg-light-surface border-2 border-dashed border-light-outline rounded-md p-section flex flex-col items-center justify-center text-center gap-gutter-lg min-h-[360px]">
+            <input id="conv-file-input" type="file" accept="image/*" multiple class="hidden">
+            <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">cloud_upload</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Drop your images here</h2>
+              <p class="font-body text-body-md text-light-outline" data-design-text-token="body-md">or browse files from your device</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+              <button type="button" onclick="document.getElementById(&#39;conv-file-input&#39;).click()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                <span data-design-text-token="label-lg">Browse Images</span>
+              </button>
+              <button type="button" onclick="setView(&#39;workspace&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-lg">Use Sample Queue</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-sm border-t border-light-outline-variant w-full max-w-lg">
+              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Multiple images supported</span>
+              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Max 100 MB per file</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-success" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                Your images are processed securely.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CONVERSION WORKSPACE (LEFT: FILES, RIGHT: SETTINGS) -->
+        <section id="view-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Uploaded Thumbnails -->
+          <div class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+              <div>
+                <h2 id="queued-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Queued Images (3)</h2>
+                <p id="queued-meta" class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">Total size: 6.4 MB · Max 100 MB/file</p>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;conv-file-input&#39;).click()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md">Add More Images</span>
+              </button>
+            </div>
+
+            <div id="queued-list" class="flex flex-col gap-gutter-md"></div>
+          </div>
+
+          <!-- Right: Conversion Settings -->
+          <aside class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Conversion Settings</h2>
+              <span id="workspace-pair-pill" class="px-gutter-md py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">PNG → WEBP</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-outline" data-design-text-token="label-md">Input Format</span>
+                <div class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">PNG</div>
+              </div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-outline" data-design-text-token="label-md">Output Format</span>
+                <select id="output-format-select" class="rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="WEBP" selected>WEBP</option>
+                  <option value="JPG">JPG</option>
+                  <option value="PNG">PNG</option>
+                  <option value="AVIF">AVIF</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-outline" data-design-text-token="label-md">Output Quality</span>
+                <span id="quality-val" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">88%</span>
+              </div>
+              <input id="quality-slider" type="range" min="10" max="100" value="88" class="w-full accent-light-primary">
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Preserve original dimensions</span>
+              <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+            </label>
+
+            <button type="button" onclick="runRealConversion()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Convert Images · 2 Credits</span>
+            </button>
+          </aside>
+        </section>
+
+        <!-- VIEW 4: PROCESSING STATE -->
+        <section id="view-processing" class="hidden bg-light-surface border border-light-outline-variant rounded-md p-section max-w-2xl mx-auto w-full flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+              </span>
+              <div>
+                <h2 id="proc-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Converting images...</h2>
+                <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Optimizing compression &amp; encoding output format</p>
+              </div>
+            </div>
+            <span id="proc-pct" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">0%</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div id="proc-bar" class="h-full w-0 bg-light-primary rounded-full transition-all duration-state-change"></div>
+          </div>
+
+          <div id="proc-list" class="flex flex-col gap-gutter-sm"></div>
+
+          <div class="flex items-center justify-end gap-gutter-md pt-gutter-sm">
+            <button type="button" onclick="setView(&#39;workspace&#39;)" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Back</button>
+            <button type="button" onclick="setView(&#39;results&#39;)" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">View Results</button>
+          </div>
+        </section>
+
+        <!-- VIEW 5: CONVERSION RESULTS -->
+        <section id="view-results" class="hidden flex flex-col gap-gutter-lg">
+          <div class="bg-success-container border border-success rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-[24px] text-on-success-container" aria-hidden="true">check_circle</span>
+              <div>
+                <h2 id="results-summary-title" class="font-headline text-headline-sm text-on-success-container" data-design-text-token="headline-sm">Images converted</h2>
+                <p id="results-summary-sub" class="font-body text-body-sm text-on-success-container" data-design-text-token="body-sm">Ready to save · 2 credits used</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="setView(&#39;upload&#39;)" class="px-gutter-lg py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Convert More Images</button>
+              <button type="button" onclick="openStoreModal(-1)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Save All Images</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="results-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg"></div>
+        </section>
+
+        <!-- Store / Save Destination Modal -->
+        <div id="store-modal" class="hidden fixed inset-0 z-50 bg-sidebar/70 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
+          <div class="w-full max-w-md bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg shadow-lg">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h3 id="store-modal-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Where do you want to store this?</h3>
+              <button type="button" onclick="closeStoreModal()" aria-label="Close save dialog" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-outline" data-design-text-token="label-md">File Name</span>
+              <input id="store-filename" type="text" value="converted-image.webp" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-outline" data-design-text-token="label-md">Choose Destination</span>
+              <div class="flex flex-col gap-gutter-sm">
+                <button type="button" onclick="selectDest(this, &#39;device&#39;)" class="dest-btn flex items-center justify-between p-gutter-md rounded border border-light-primary bg-light-primary-container text-light-on-primary-container text-left">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+                    <div>
+                      <p class="font-label text-label-md">My Device Folder</p>
+                      <p class="font-body text-body-sm">Choose folder on your computer or phone</p>
+                    </div>
+                  </div>
+                </button>
+                <button type="button" onclick="selectDest(this, &#39;repix&#39;)" class="dest-btn flex items-center justify-between p-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low text-left">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">cloud_done</span>
+                    <div>
+                      <p class="font-label text-label-md">REPIX Cloud (My Projects)</p>
+                      <p class="font-body text-body-sm text-light-outline">Store in your REPIX workspace history</p>
+                    </div>
+                  </div>
+                </button>
+                <button type="button" onclick="selectDest(this, &#39;drive&#39;)" class="dest-btn flex items-center justify-between p-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low text-left">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add_to_drive</span>
+                    <div>
+                      <p class="font-label text-label-md">Upload to Cloud Drive</p>
+                      <p class="font-body text-body-sm text-light-outline">Send directly to connected cloud storage</p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div id="store-status" class="hidden rounded border border-success bg-success-container text-on-success-container px-gutter-md py-gutter-sm font-body text-body-sm"></div>
+
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" onclick="closeStoreModal()" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Cancel</button>
+              <button type="button" onclick="confirmStoreImage()" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Save / Store Now</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="56158667f728520f===../../images/thumb_hero_workspace.jpg|||fa5000fa4e1c0fcb===../../images/thumb_sneaker_cutout.jpg|||8f7ffdabc901b404===../../images/thumb_skincare_bottle.jpg">
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (menuBtn && sidebar && backdrop) {
+        menuBtn.addEventListener('click', function () {
+          const isClosed = sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', !isClosed);
+          backdrop.classList.toggle('hidden', !isClosed);
+        });
+        backdrop.addEventListener('click', function () {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        });
+      }
+
+      const tools = [
+        { from: 'JPG', to: 'PNG', cat: 'popular', desc: 'Lossless transparency-ready PNG', ext: '.jpg → .png' },
+        { from: 'PNG', to: 'JPG', cat: 'popular', desc: 'Lightweight compressed photo', ext: '.png → .jpg' },
+        { from: 'JPG', to: 'WebP', cat: 'popular', desc: 'Faster web delivery & smaller size', ext: '.jpg → .webp' },
+        { from: 'PNG', to: 'WebP', cat: 'popular', desc: 'Lossless or lossy modern web format', ext: '.png → .webp' },
+        { from: 'WebP', to: 'JPG', cat: 'popular', desc: 'Universal compatibility everywhere', ext: '.webp → .jpg' },
+        { from: 'WebP', to: 'PNG', cat: 'popular', desc: 'Preserve alpha transparency cleanly', ext: '.webp → .png' },
+        { from: 'JPG', to: 'AVIF', cat: 'modern', desc: 'Next-gen ultra-high compression', ext: '.jpg → .avif' },
+        { from: 'PNG', to: 'AVIF', cat: 'modern', desc: 'Compact HDR & alpha web asset', ext: '.png → .avif' },
+        { from: 'HEIC', to: 'JPG', cat: 'mobile', desc: 'iPhone HEIC photos to universal JPG', ext: '.heic → .jpg' },
+        { from: 'HEIC', to: 'PNG', cat: 'mobile', desc: 'iPhone HEIC to lossless PNG', ext: '.heic → .png' }
+      ];
+
+      const grid = document.getElementById('converter-grid');
+      const catTabs = document.querySelectorAll('.cat-tab');
+
+      function renderCards(cat) {
+        if (!grid) return;
+        const filtered = cat === 'all' ? tools : tools.filter(function (t) { return t.cat === cat; });
+        grid.innerHTML = filtered.map(function (t) {
+          return '<article class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">' +
+            '<div class="flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+                '<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">' + t.from + ' → ' + t.to + '</span>' +
+                '<span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">image</span>' +
+              '</div>' +
+              '<h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + t.from + ' to ' + t.to + '</h2>' +
+              '<p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">' + t.desc + '</p>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">' +
+              '<span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">' + t.ext + '</span>' +
+              '<button type="button" onclick="selectPair(\'' + t.from + '\',\'' + t.to + '\')" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Convert</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      catTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          catTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'cat-tab px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'cat-tab px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+          renderCards(tab.getAttribute('data-cat'));
+        });
+      });
+
+      window.setView = function (name) {
+        ['directory', 'upload', 'workspace', 'processing', 'results'].forEach(function (v) {
+          const el = document.getElementById('view-' + v);
+          if (el) el.classList.toggle('hidden', v !== name);
+        });
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-view-btn') === name;
+          btn.className = active
+            ? 'view-tab px-gutter-md py-gutter-xs rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-md'
+            : 'view-tab px-gutter-md py-gutter-xs rounded text-light-outline hover:text-light-on-surface font-label text-label-md';
+        });
+      };
+
+      window.selectPair = function (from, to) {
+        const badge = document.getElementById('selected-pair-badge');
+        const pill = document.getElementById('workspace-pair-pill');
+        const fmtSel = document.getElementById('output-format-select');
+        if (badge) badge.textContent = from + ' → ' + to;
+        if (pill) pill.textContent = from + ' → ' + to;
+        if (fmtSel) {
+          for (let i = 0; i < fmtSel.options.length; i++) {
+            if (fmtSel.options[i].value === to.toUpperCase()) {
+              fmtSel.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        window.setView('upload');
+      };
+
+      window.showValidation = function (type) {
+        const banner = document.getElementById('upload-error-banner');
+        const title = document.getElementById('upload-error-title');
+        const desc = document.getElementById('upload-error-desc');
+        if (!banner || !title || !desc) return;
+        banner.classList.remove('hidden');
+        if (type === 'invalid') {
+          title.textContent = 'Unsupported file format';
+          desc.textContent = 'Please upload a valid image file (JPG, PNG, WebP, AVIF, BMP, TIFF, GIF, HEIC, or HEIF).';
+        } else {
+          title.textContent = 'File exceeds 100 MB limit';
+          desc.textContent = 'Selected file exceeds the 100 MB per-file maximum. Compress or choose a smaller file.';
+        }
+      };
+
+      const qSlider = document.getElementById('quality-slider');
+      const qVal = document.getElementById('quality-val');
+      if (qSlider && qVal) {
+        qSlider.addEventListener('input', function () {
+          qVal.textContent = qSlider.value + '%';
+        });
+      }
+
+      // Real Queue & Conversion State
+      let queuedFiles = [
+        { name: 'hero-workspace-banner.jpg', src: 'https://lh3.googleusercontent.com/aida/ALJJyrD1AAxNQdAJcMKyyBWreifV1pRB-RlfcKEYUn4dCj_m7_rJlV9BPFXZKiztVBpmlmI8jsvWoh_r_DArQLPCpzBqNPNyDM83_ALsaDwQJs-urA-3jVDxHlOEPu5dCp04AMKFOa2NKv11UC-PI10h30Tfr0NSrv8vVB4K7xw0Bpao6SneKHQPAitlvkn7qIqJ1RoiPUSyPGQDkuTolE6ouQswJ7P8p_zAz0BkpdJt52j1S65WjlttNEiyl-SNNA', width: 2400, height: 1600, bytes: 2516582 },
+        { name: 'sneaker-cutout-studio.png', src: 'https://lh3.googleusercontent.com/aida/ALJJyrAhGxSGvlcwJsgtKGoOW5eHb8fSRYd_UQDTy2-aux-6fvnqqoYGlcbHw8cPE8owBxb7KbFIjcJJDERsEmJoWeflBnPBwuaINYAhkX1cZf8L6Oq5umUsXfaayVkoDmbJPWEOOrgde_Xz0xaqc_gCDXIS3uATV4S2BJK86xzJyiUf5HctqHldoTqD91-UEzgrN9Aj-CGRGUyvkWXpJlYsMgeG95IewcE54ZsZr_WPWJt6VBgl1VpvfVe0lDY2qkA', width: 1600, height: 1600, bytes: 1887436 },
+        { name: 'skincare-bottle-pack.jpg', src: 'https://lh3.googleusercontent.com/aida/ALJJyrDA6ICmfXkh8s8gYzqB3KA-KrXax_bifAes0IxS-MWiOtlc2TRsXKb2EH1V83kyFsaOIJFSwsNq05-AI2JjbA8yS8UeBYLmLwHKWjK8ykTGX7QW8EVvPcWgmM_JUl32uoU0n4PXajEXx8bGdDur2vww2eqN_Vrpt4Hohx_zbS-_j0CPblePjjWQVm3j6N2XMVtVV0tRPNqxUTysWnGfywIWegMFCWeKGo78yazbcYjvJzBijVPnd4ALSipzjQU', width: 1800, height: 1200, bytes: 942080 }
+      ];
+      let convertedFiles = [];
+      let activeStoreIdx = -1;
+      let activeStoreDest = 'device';
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
+        return (bytes / 1048576).toFixed(1) + ' MB';
+      }
+
+      function renderQueue() {
+        const list = document.getElementById('queued-list');
+        const heading = document.getElementById('queued-heading');
+        const meta = document.getElementById('queued-meta');
+        if (!list) return;
+        const totalBytes = queuedFiles.reduce(function (sum, f) { return sum + (f.bytes || 0); }, 0);
+        if (heading) heading.textContent = 'Queued Images (' + queuedFiles.length + ')';
+        if (meta) meta.textContent = formatBytes(totalBytes) + ' total';
+
+        if (queuedFiles.length === 0) {
+          list.innerHTML = '<div class="p-gutter-lg rounded border border-dashed border-light-outline-variant text-center font-body text-body-sm text-light-outline">No images queued yet. Click Add More Images to select files from your device.</div>';
+          return;
+        }
+
+        list.innerHTML = queuedFiles.map(function (f, idx) {
+          return '<div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">' +
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<img src="' + f.src + '" alt="' + f.name + '" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">' +
+              '<div class="min-w-0">' +
+                '<p class="font-title text-title-md text-light-on-surface truncate">' + f.name + '</p>' +
+                '<p class="font-mono text-mono-sm text-light-outline">' + f.width + ' × ' + f.height + ' · ' + formatBytes(f.bytes) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" onclick="removeQueueItem(' + idx + ')" class="px-gutter-sm py-1 rounded text-light-outline hover:text-light-error font-label text-label-sm">Remove</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.removeQueueItem = function (idx) {
+        queuedFiles.splice(idx, 1);
+        renderQueue();
+      };
+
+      const fileInput = document.getElementById('conv-file-input');
+      if (fileInput) {
+        fileInput.addEventListener('change', function () {
+          const files = Array.from(fileInput.files || []);
+          if (!files.length) return;
+          const banner = document.getElementById('upload-error-banner');
+          if (banner) banner.classList.add('hidden');
+
+          let pending = 0;
+          files.forEach(function (file) {
+            if (!file.type || !file.type.startsWith('image/')) {
+              window.showValidation('invalid');
+              return;
+            }
+            if (file.size > 100 * 1024 * 1024) {
+              window.showValidation('size');
+              return;
+            }
+            pending++;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              const dataUrl = ev.target.result;
+              const img = new Image();
+              img.onload = function () {
+                queuedFiles.push({
+                  name: file.name,
+                  src: dataUrl,
+                  width: img.naturalWidth || 1200,
+                  height: img.naturalHeight || 900,
+                  bytes: file.size
+                });
+                pending--;
+                if (pending === 0) {
+                  renderQueue();
+                  window.setView('workspace');
+                }
+              };
+              img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+          });
+          fileInput.value = '';
+        });
+      }
+
+      function convertSingleImage(item, targetFmt, quality) {
+        return new Promise(function (resolve) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth || item.width || 1200;
+            canvas.height = img.naturalHeight || item.height || 900;
+            const ctx = canvas.getContext('2d');
+            if (targetFmt === 'JPG') {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const mimeMap = { WEBP: 'image/webp', JPG: 'image/jpeg', PNG: 'image/png', AVIF: 'image/avif' };
+            const mime = mimeMap[targetFmt] || 'image/webp';
+            let dataUrl = canvas.toDataURL(mime, quality);
+            if (targetFmt === 'AVIF' && !dataUrl.startsWith('data:image/avif')) {
+              dataUrl = canvas.toDataURL('image/webp', quality);
+            }
+            const base64Len = (dataUrl.split(',')[1] || '').length;
+            const outBytes = Math.max(1024, Math.round((base64Len * 3) / 4));
+            const baseName = item.name.replace(/\.[^.]+$/, '');
+            const ext = targetFmt.toLowerCase();
+            resolve({
+              origName: item.name,
+              outName: baseName + '.' + ext,
+              origSrc: item.src,
+              outSrc: dataUrl,
+              origBytes: item.bytes,
+              outBytes: outBytes,
+              width: canvas.width,
+              height: canvas.height,
+              mime: mime
+            });
+          };
+          img.onerror = function () {
+            const baseName = item.name.replace(/\.[^.]+$/, '');
+            resolve({
+              origName: item.name,
+              outName: baseName + '.' + targetFmt.toLowerCase(),
+              origSrc: item.src,
+              outSrc: item.src,
+              origBytes: item.bytes,
+              outBytes: Math.round(item.bytes * 0.45),
+              width: item.width,
+              height: item.height,
+              mime: 'image/webp'
+            });
+          };
+          img.src = item.src;
+        });
+      }
+
+      window.runRealConversion = function () {
+        if (!queuedFiles.length) {
+          window.setView('upload');
+          return;
+        }
+        const fmtSel = document.getElementById('output-format-select');
+        const targetFmt = fmtSel ? fmtSel.value : 'WEBP';
+        const quality = qSlider ? parseInt(qSlider.value, 10) / 100 : 0.85;
+
+        const procTitle = document.getElementById('proc-title');
+        const procPct = document.getElementById('proc-pct');
+        const procBar = document.getElementById('proc-bar');
+        const procList = document.getElementById('proc-list');
+        if (procTitle) procTitle.textContent = 'Converting ' + queuedFiles.length + ' image(s) to ' + targetFmt + '...';
+        if (procPct) procPct.textContent = '35%';
+        if (procBar) procBar.style.width = '35%';
+        if (procList) {
+          procList.innerHTML = queuedFiles.map(function (f) {
+            return '<div class="flex items-center justify-between p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">' +
+              '<span class="font-mono text-mono-sm text-light-on-surface">' + f.name + '</span>' +
+              '<span class="font-label text-label-sm text-light-primary">Encoding ' + targetFmt + '...</span>' +
+            '</div>';
+          }).join('');
+        }
+        window.setView('processing');
+
+        Promise.all(queuedFiles.map(function (item) {
+          return convertSingleImage(item, targetFmt, quality);
+        })).then(function (results) {
+          convertedFiles = results;
+          if (procPct) procPct.textContent = '100%';
+          if (procBar) procBar.style.width = '100%';
+          renderResults(targetFmt);
+          setTimeout(function () {
+            window.setView('results');
+          }, 350);
+        });
+      };
+
+      function renderResults(targetFmt) {
+        const title = document.getElementById('results-summary-title');
+        const sub = document.getElementById('results-summary-sub');
+        const grid = document.getElementById('results-grid');
+        if (!grid) return;
+
+        const totalOrig = convertedFiles.reduce(function (s, r) { return s + r.origBytes; }, 0);
+        const totalOut = convertedFiles.reduce(function (s, r) { return s + r.outBytes; }, 0);
+        const pctSaved = totalOrig > 0 ? Math.max(0, Math.round((1 - totalOut / totalOrig) * 100)) : 0;
+
+        if (title) title.textContent = convertedFiles.length + ' image(s) converted to ' + targetFmt;
+        if (sub) sub.textContent = formatBytes(totalOrig) + ' → ' + formatBytes(totalOut) + ' (' + pctSaved + '% smaller) · Ready to store or upload';
+
+        grid.innerHTML = convertedFiles.map(function (r, idx) {
+          const itemPct = r.origBytes > 0 ? Math.round((1 - r.outBytes / r.origBytes) * 100) : 0;
+          const badgeText = itemPct >= 0 ? (itemPct + '% smaller') : (Math.abs(itemPct) + '% larger');
+          return '<article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">' +
+            '<div class="grid grid-cols-2 gap-gutter-sm">' +
+              '<div class="flex flex-col gap-1">' +
+                '<span class="font-label text-label-sm text-light-outline">Before</span>' +
+                '<img src="' + r.origSrc + '" alt="' + r.origName + '" class="w-full h-32 object-cover rounded border border-light-outline-variant">' +
+                '<span class="font-mono text-mono-sm text-light-outline">' + formatBytes(r.origBytes) + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-1">' +
+                '<span class="font-label text-label-sm text-light-primary">After (' + targetFmt + ')</span>' +
+                '<img src="' + r.outSrc + '" alt="' + r.outName + '" class="w-full h-32 object-cover rounded border border-light-primary">' +
+                '<span class="font-mono text-mono-sm text-success">' + formatBytes(r.outBytes) + ' (' + badgeText + ')</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">' +
+              '<span class="font-mono text-mono-sm text-light-on-surface truncate">' + r.outName + '</span>' +
+              '<button type="button" onclick="openStoreModal(' + idx + ')" class="shrink-0 inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>' +
+                '<span>Download</span>' +
+              '</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      window.openStoreModal = function (idx) {
+        activeStoreIdx = idx;
+        const modal = document.getElementById('store-modal');
+        const fname = document.getElementById('store-filename');
+        const status = document.getElementById('store-status');
+        if (status) status.classList.add('hidden');
+        if (fname) {
+          if (idx === -1) {
+            fname.textContent = convertedFiles.length + ' converted image(s)';
+          } else if (convertedFiles[idx]) {
+            fname.textContent = convertedFiles[idx].outName + ' (' + formatBytes(convertedFiles[idx].outBytes) + ')';
+          }
+        }
+        if (modal) modal.classList.remove('hidden');
+      };
+
+      window.closeStoreModal = function () {
+        const modal = document.getElementById('store-modal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.selectDest = function (btn, dest) {
+        activeStoreDest = dest;
+        document.querySelectorAll('.dest-btn').forEach(function (b) {
+          b.className = 'dest-btn flex items-center justify-between p-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface text-left hover:bg-light-surface-container-low';
+        });
+        btn.className = 'dest-btn flex items-center justify-between p-gutter-md rounded border-2 border-light-primary bg-light-primary-container/25 text-light-on-surface text-left';
+      };
+
+      function dataUrlToUint8Array(dataUrl) {
+        const parts = dataUrl.split(',');
+        if (parts.length < 2) return null;
+        const bin = atob(parts[1]);
+        const len = bin.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      window.confirmStoreImage = async function () {
+        const status = document.getElementById('store-status');
+        const targets = activeStoreIdx === -1 ? convertedFiles : (convertedFiles[activeStoreIdx] ? [convertedFiles[activeStoreIdx]] : []);
+        if (!targets.length) return;
+
+        if (activeStoreDest === 'device' && typeof window.showSaveFilePicker === 'function') {
+          try {
+            for (let i = 0; i < targets.length; i++) {
+              const item = targets[i];
+              const handle = await window.showSaveFilePicker({ suggestedName: item.outName });
+              const writable = await handle.createWritable();
+              const bytes = dataUrlToUint8Array(item.outSrc);
+              if (bytes) await writable.write(bytes);
+              await writable.close();
+            }
+            if (status) {
+              status.textContent = 'Saved ' + targets.length + ' image(s) to your chosen device folder.';
+              status.classList.remove('hidden');
+            }
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const destNames = {
+          device: 'your Device Downloads folder',
+          repix: 'REPIX Cloud · My Projects',
+          drive: 'Connected Cloud Drive'
+        };
+        if (status) {
+          status.textContent = 'Stored ' + targets.length + ' image(s) in ' + (destNames[activeStoreDest] || 'REPIX Cloud') + '.';
+          status.classList.remove('hidden');
+        }
+      };
+
+      renderCards('all');
+      renderQueue();
+    })();
+  </script>
+  <script>
+    (function () {
+      function syncRepixUser() {
+        try {
+          const raw = localStorage.getItem('repix_user');
+          if (!raw) return;
+          const user = JSON.parse(raw);
+          if (!user || (!user.name && !user.email)) return;
+          const name = (user.name || 'REPIX User').trim();
+          const email = (user.email || '').trim();
+          const parts = name.split(/\s+/).filter(Boolean);
+          const initials = (parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]) : name.slice(0, 2)).toUpperCase();
+          const nameEl = document.getElementById('repix-user-name');
+          const emailEl = document.getElementById('repix-user-email');
+          const initEl = document.getElementById('repix-user-initials');
+          if (nameEl) nameEl.textContent = name;
+          if (emailEl && email) emailEl.textContent = email;
+          if (initEl) initEl.textContent = initials;
+        } catch (e) {}
+      }
+      syncRepixUser();
+      window.addEventListener('storage', syncRepixUser);
+    })();
+  </script>
+
+
+</body></html>

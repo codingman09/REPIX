@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to REPIX</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F9F9FA;font-family:'Instrument Sans',Arial,sans-serif;color:#1D1B1E;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F9F9FA;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#FFFFFF;border:1px solid #E2E1E6;border-radius:16px;overflow:hidden;">
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#131114;padding:24px 32px;text-align:left;">
+              <span style="display:inline-block;background-color:#96092C;color:#FFFFFF;font-weight:700;font-size:14px;padding:6px 11px;border-radius:8px;margin-right:10px;">R</span>
+              <span style="color:#FFFFFF;font-size:20px;font-weight:700;letter-spacing:-0.3px;vertical-align:middle;">REPIX</span>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:32px;">
+              <h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1D1B1E;">Hello {{username}},</h1>
+              <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1D1B1E;">
+                <strong>A warm welcome to REPIX! ❤️</strong>
+              </p>
+              <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#594142;">
+                We're absolutely delighted to have you here! Your creative journey starts today. With REPIX, you can transform ordinary images into extraordinary creations using powerful image editing and AI-powered tools.
+              </p>
+              <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#594142;">
+                Whether you want to remove backgrounds, resize images, compress images, apply filters, or explore AI-powered editing, REPIX is here to make your creative workflow easier and more enjoyable.
+              </p>
+
+              <!-- Account Details Card -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F4F4F6;border:1px solid #E2E1E6;border-radius:12px;margin-bottom:24px;">
+                <tr>
+                  <td style="padding:20px;">
+                    <p style="margin:0 0 12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#716E75;">Account Details</p>
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="4" style="font-size:13px;color:#1D1B1E;">
+                      <tr>
+                        <td style="color:#716E75;width:42%;">Account Name:</td>
+                        <td style="font-weight:600;">{{username}}</td>
+                      </tr>
+                      <tr>
+                        <td style="color:#716E75;">Registered Email:</td>
+                        <td style="font-weight:600;">{{email}}</td>
+                      </tr>
+                      <tr>
+                        <td style="color:#716E75;">Account Type:</td>
+                        <td style="font-weight:600;">{{accountType}}</td>
+                      </tr>
+                      <tr>
+                        <td style="color:#716E75;">Registration Date:</td>
+                        <td style="font-weight:600;">{{registrationDate}}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#594142;">
+                Thank you for choosing REPIX. We're excited to be part of your creative journey. Start exploring, experimenting, and creating something amazing. Your imagination is the limit!
+              </p>
+
+              <!-- CTA Button -->
+              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 auto;">
+                <tr>
+                  <td align="center" style="border-radius:10px;background-color:#96092C;">
+                    <a href="{{dashboardUrl}}" target="_blank" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:10px;">
+                      Start Creating with REPIX
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#F4F4F6;border-top:1px solid #E2E1E6;padding:20px 32px;text-align:center;font-size:12px;color:#716E75;">
+              <p style="margin:0 0 6px;font-weight:600;color:#1D1B1E;">Made with ❤️ for creators.</p>
+              <p style="margin:0 0 6px;">Copyright &copy; 2026 REPIX. All Rights Reserved.</p>
+              <p style="margin:0;">Need help? Contact <a href="mailto:{{supportEmail}}" style="color:#96092C;text-decoration:none;">{{supportEmail}}</a></p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

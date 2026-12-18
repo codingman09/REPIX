@@ -1,0 +1,51 @@
+export const PLANS = {
+  free: {
+    id: "free",
+    name: "Free",
+    priceInPaise: 0,
+    monthlyCredits: 30,
+    maxUploadMB: 5,
+    universalConverterMaxMB: 100,
+    historyLimit: 10,
+  },
+  starter: {
+    id: "starter",
+    name: "Starter",
+    priceInPaise: 9900,
+    monthlyCredits: 100,
+    maxUploadMB: 15,
+    universalConverterMaxMB: 100,
+    historyLimit: 100,
+  },
+  pro: {
+    id: "pro",
+    name: "Pro",
+    priceInPaise: 49900,
+    monthlyCredits: 150,
+    maxUploadMB: 25,
+    universalConverterMaxMB: 100,
+    historyLimit: -1,
+  },
+  premium: {
+    id: "premium",
+    name: "Premium",
+    priceInPaise: 129900,
+    monthlyCredits: 300,
+    maxUploadMB: 100,
+    universalConverterMaxMB: 100,
+    historyLimit: -1,
+  },
+};
+
+export const TOOL_CREDITS = {
+  bg_remove: 1,
+  resize: 2,
+  compress: 2,
+  filter: 2,
+  convert: 2,
+  universal_convert: 2,
+  object_remove: 3,
+  enhance: 3,
+  bg_generate: 3,
+  studio_export: 3,
+};
